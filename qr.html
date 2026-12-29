@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make a QR Code</title>
+  <style>
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+      background:#12000f; color:#ffe0ef; font-family:Arial,sans-serif; }
+    main { width:min(440px,100%); text-align:center; }
+    input { width:100%; padding:14px; border-radius:10px; border:1px solid #a83b78;
+      background:#24051b; color:white; font-size:15px; }
+    button { margin-top:14px; padding:12px 18px; border:0; border-radius:999px;
+      background:#ff69bd; color:#250018; font-weight:bold; cursor:pointer; }
+    #qr { margin:24px auto 0; background:white; padding:14px; width:max-content; min-height:20px; }
+    p { color:#d6a9c1; line-height:1.5; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Birthday QR Code</h1>
+    <p>Paste the public link to your deployed birthday page below.</p>
+    <input id="url" type="url" placeholder="https://your-site.vercel.app" />
+    <button onclick="makeQR()">Generate QR code</button>
+    <div id="qr"></div>
+    <p>Scan this code with a phone camera to open the birthday animation.</p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    function makeQR() {
+      const value = document.getElementById("url").value.trim();
+      const box = document.getElementById("qr");
+      box.innerHTML = "";
+      if (!/^https?:\/\//i.test(value)) {
+        box.textContent = "Enter the full public link, including https://";
+        return;
+      }
+      new QRCode(box, { text: value, width: 240, height: 240,
+        colorDark: "#16000f", colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H });
+    }
+  </script>
+</body>
+</html>
